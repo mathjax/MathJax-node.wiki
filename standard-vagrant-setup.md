@@ -4,6 +4,7 @@ Long term: a reliable vagrant setup will be helpful to track down bugs.
 
 Setting up nodejs on an Ubuntu 14.04LTS box.
 
+1. Get Vagrant http://www.vagrantup.com/downloads.html
 1. Create and change to a project folder
 2. Initialize vagrant
 
