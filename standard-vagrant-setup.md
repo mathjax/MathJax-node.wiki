@@ -51,6 +51,8 @@ Setting up nodejs on an Ubuntu 14.04LTS box.
 
 7. (npm should have updated)
 
+    **dpvc:** nothing happened for me.
+
 9. Install git
 
         $ sudo apt-get install git
