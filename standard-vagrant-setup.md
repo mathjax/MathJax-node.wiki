@@ -26,11 +26,7 @@ Setting up nodejs on an Ubuntu 14.04LTS box.
         $ sudo apt-get update && sudo apt-get upgrade
         $ sudo apt-get install npm
 
-9. Update npm
 
-        $ sudo npm update -g
-
-7. (npm should have updated)
 6. Install `n` to manage node versions https://github.com/visionmedia/n (most people suggest adding the ppa ppa:chris-lea/node.js but for some reason this gives me screwed up packages today)
 
         $ sudo npm install -g n
@@ -40,6 +36,12 @@ Setting up nodejs on an Ubuntu 14.04LTS box.
         $sudo n 0.10.28
 
 8. Note:  now `node -v` gives `0.10.28` but `nodejs -v` is still at `0.10.25`
+
+9. Update npm
+
+        $ sudo npm update -g
+
+7. (npm should have updated)
 
 9. Install git
 
