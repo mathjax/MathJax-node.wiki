@@ -17,7 +17,7 @@ Setting up nodejs on an Ubuntu 14.04LTS box.
     $ sudo apt-get install npm
 9. Update npm
     $ sudo npm update -g
-6. Install n to manage node versions https://github.com/visionmedia/n
+6. Install n to manage node versions https://github.com/visionmedia/n (most people suggest adding the ppa ppa:chris-lea/node.js but for some reason this gives me screwed up packages today)
     $ sudo npm install -g n
 7. Install current node 0.10.28 
     $sudo n 0.10.28
