@@ -61,6 +61,15 @@ Setting up nodejs on an Ubuntu 14.04LTS box.
 
         $ npm install https://github.com/mathjax/MathJax-node/tarball/master
 
+    I had to remove the `tmp` directory first since it was created under `sudo`.
+
+    After that, I removed the `tmp` directory created by `npm`, and moved the `MathJax-node`
+    directory out of the `node_modules` directory and deleted the empty `node_modules`.
+
+        $ rmdir tmp
+        $ mv node_modules/MathJax_node .
+        $ rmdir node_modules
+
 10. Install MathJax 2.4-node, Batik etc.
 
         $ cd MathJax-node
