@@ -73,7 +73,7 @@ Setting up nodejs on an Ubuntu 14.04LTS box.
 10. Install MathJax 2.4-node, Batik etc.
 
         $ cd MathJax-node
-        $ git clone https://github.com/mathjax/MathJax mathjax
+        $ git clone https://github.com/dpvc/MathJax mathjax
         $ cd mathjax
         $ git checkout nodejs
         $ cd ..
