@@ -42,10 +42,14 @@ Setting up nodejs on an Ubuntu 14.04LTS box.
 
         $ sudo apt-get install git
 
-9. get working
+9. Get MathJax-node working
 
-        $ cd /vagrant 
-        $ git clone https://github.com/mathjax/MathJax-node.git
-        $ npm install
+        $ npm install https://github.com/mathjax/MathJax-node/tarball/master
 
 10. Install MathJax 2.4-node, Batik etc.
+
+        $ cd MathJax-node
+        $ git clone https://github.com/mathjax/MathJax mathjax
+        $ cd mathjax
+        $ git checkout nodejs
+        $ cd ..
