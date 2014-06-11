@@ -37,6 +37,14 @@ Setting up nodejs on an Ubuntu 14.04LTS box.
 
 8. Note:  now `node -v` gives `0.10.28` but `nodejs -v` is still at `0.10.25`
 
+    **dpvc:** At this point I did
+
+        $ sudo apt-get remove gyp
+
+    This removes the older npm and nodejs as well, so you are left with only the
+    one in `/usr/local/bin` rather than the original one in `/usr/bin` from the
+    `sudo apt-get install npm`.
+
 9. Update npm
 
         $ sudo npm update -g
