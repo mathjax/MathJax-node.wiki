@@ -11,6 +11,7 @@ Setting up nodejs on an Ubuntu 14.04LTS box.
 2. Initialize vagrant
 
         $ vagrant init ubuntu/trusty64
+
 3. Optional: For future proofing the machine against virtualbox updates, install the plugin.
 
         $ vagrant plugin install vagrant-vbguest
@@ -29,9 +30,11 @@ Setting up nodejs on an Ubuntu 14.04LTS box.
 
         $ sudo npm update -g
 
-6. Install n to manage node versions https://github.com/visionmedia/n (most people suggest adding the ppa ppa:chris-lea/node.js but for some reason this gives me screwed up packages today)
+7. (npm should have updated)
+6. Install `n` to manage node versions https://github.com/visionmedia/n (most people suggest adding the ppa ppa:chris-lea/node.js but for some reason this gives me screwed up packages today)
 
         $ sudo npm install -g n
+
 7. Install current node 0.10.28 
 
         $sudo n 0.10.28
