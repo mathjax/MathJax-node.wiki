@@ -1,0 +1,29 @@
+Long term: a reliable vagrant setup will be helpful to track down bugs.
+
+## some rough notes
+
+Setting up nodejs on an Ubuntu 14.04LTS box.
+
+1. Create a project folder
+2. Initialize vagrant
+    $ vagrant init ubuntu/trusty64
+3. Optional: For future proofing the machine against virtualbox updates, install the plugin.
+    $ vagrant plugin install vagrant-vbguest
+4. Start VM and login
+    $ vagrant up
+    $ vagrant ssh
+5. Install npm -- this will install nodejs 0.10.25 from the ubuntu repository (note that ubuntu has some other application in their repository called "node" so it uses `nodejs`)
+    $ sudo apt-get update && sudo apt-get upgrade
+    $ sudo apt-get install npm
+9. Update npm
+    $ sudo npm update -g
+6. Install n to manage node versions https://github.com/visionmedia/n
+    $ sudo npm install -g n
+7. Install current node 0.10.28 
+    $sudo n 0.10.28
+8. Note:  now `node -v` gives `0.10.28` but `nodejs -v` is still at `0.10.25`
+9. get working
+    $ cd /vagrant 
+    $ git clone https://github.com/mathjax/MathJax-node.git
+    $ npm install
+10. install MathJax 2.4-node, Batik etc.
