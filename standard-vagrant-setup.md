@@ -77,3 +77,80 @@ Setting up nodejs on an Ubuntu 14.04LTS box.
         $ cd mathjax
         $ git checkout nodejs
         $ cd ..
+
+
+## to minify random edits: @pkra's notes
+
+Setting up MathJax-node on an Ubuntu 14.04LTS box.
+
+1. Get Vagrant http://www.vagrantup.com/downloads.html
+
+1. Create and change to a project folder
+
+    `mdkir /tmp/vagrant && cd /tmp/vagrant`
+
+2. Initialize vagrant with an Ubuntu 14.04 VM
+
+        $ vagrant init ubuntu/trusty64
+
+3. Optional: For future proofing the machine against virtualbox updates, install the plugin.
+
+        $ vagrant plugin install vagrant-vbguest
+
+4. Start VM and login
+
+        $ vagrant up
+        $ vagrant ssh
+
+5. Install git and npm -- this will install nodejs 0.10.25 from the ubuntu repository
+
+        $ sudo apt-get install npm git
+
+6. Install [visionmedia's n](https://github.com/visionmedia/n) to manage node versions (I wouldn't mind using `ppa:chris-lea/node.js` but this somehow breaks npm for me; might be the VM)
+
+        $ sudo npm install -g n
+
+7. Install current node stable (at time of writing `0.10.29`)
+
+        $ sudo n stable
+
+8. Remove gyp and clean up
+
+        $ sudo apt-get remove gyp && sudo apt-get autoremove
+
+    This removes the older npm and nodejs as well, so you are left with only the
+    one in `/usr/local/bin` rather than the original one in `/usr/bin` from the
+    `sudo apt-get install npm`.
+
+9. Update npm (at time of writing: to `1.4.15`)
+
+        $ sudo npm update -g
+
+10. For some reason, I needed to repeat this three times to see some results (a connection issue?)
+
+11. Switch to shared `/vagrant`
+
+        $ cd /vagrant
+
+12. Note: npm uses symlinks which do not work in the shared folder -- always use `--no-bin-links` option!
+
+13. Clone MathJax-node and change to it.
+
+        $ git clone https://github.com/mathjax/MathJax-node/ && cd MathJax-node
+
+14. Install dependencies
+
+        $ npm install --no-bin-links
+
+15. I had lots of connection trouble here. When in doubt use `sudo npm cache clean && npm cache clean`
+
+16. Quick install MathJax branch for nodejs support
+
+        $ wget --no-check-certificate https://github.com/dpvc/MathJax/archive/nodejs.tar.gz
+        $ tar -C . -xvf nodejs.tar.gz MathJax-nodejs/unpacked
+        $ mv MathJax-nodejs mathjax
+
+17. Run some tests
+
+        $ ./bin/tex2mml "\qquad 1"
+
