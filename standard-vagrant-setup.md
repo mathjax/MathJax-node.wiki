@@ -6,9 +6,13 @@ On ubuntu 14.04, vagrant 1.5.4
 
 3. setting up vagrant
 
+Nothing fancy.
+
     $ vagrant init ubuntu/trusty64 && vagrant up && vagrant ssh
 
 2. in the the VM
+
+A couple of dependencies.
 
     $ sudo add-apt-repository ppa:chris-lea/node.js 
     $ sudo apt-get update
