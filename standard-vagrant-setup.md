@@ -1,5 +1,22 @@
 Long term: a reliable vagrant setup will be helpful to track down bugs.
 
+## Notes for `config.vm.box = "ubuntu/trusty64"`
+
+On ubuntu 14.04, vagrant 1.5.4
+
+3. setting up vagrant
+
+    $ vagrant init ubuntu/trusty64 && vagrant up && vagrant ssh
+
+2. in the the VM
+
+    $ sudo add-apt-repository ppa:chris-lea/node.js 
+    $ sudo apt-get update
+    $ sudo apt-get install nodejs git build-essential
+    $ npm install https://github.com/mathjax/MathJax-node/tarball/master
+
+Build essentials are required for node-gyp shenanigans (contextify has trouble rebuilding node-gyp). This might go away in the future.
+
 ## some rough notes
 
 Setting up nodejs on an Ubuntu 14.04LTS box.
