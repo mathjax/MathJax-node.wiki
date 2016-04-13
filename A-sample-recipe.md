@@ -1,6 +1,9 @@
 # Mimicking AssitiveMML.js #119
 
-Here's a simple approach for recreating the behavior of the AssistiveMML extension part of core MathJax using mathjax-node:
+Some assistive technologies require raw MathML in the page to provide voicing. One way to help them is to embed visually-hidden MathML while marking the visual rendering (HTML/SVG) with `aria-hidden='true'`. While separating visual and non-visual rendering is bad practice, this might be the only reasonable compromise for your requirements.
+
+Here's a simple approach for recreating the behavior of the AssistiveMML extension part of core MathJax using mathjax-node.
+
 
 ```javascript
 // a simple TeX-input example
