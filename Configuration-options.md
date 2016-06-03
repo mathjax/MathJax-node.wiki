@@ -4,7 +4,7 @@ mathjax-node's main API has two sets of configuration options.
 
 The first set, passed to the `config` method, provides global configuration options.
 
-```JSON
+```javascript
 {
   displayMessages: false, // determines whether Message.Set() calls are logged
   displayErrors:   true, // determines whether error messages are shown on the console
