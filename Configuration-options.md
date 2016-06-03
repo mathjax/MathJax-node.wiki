@@ -1,8 +1,8 @@
-mathjax-node's main API has two sets of configuration options.
+The MathJax-node API has two sets of configuration options.
 
-## `config({...})`
+## `config(options)`
 
-The first set, passed to the `config` method, provides global configuration options.
+The `config` method is used to set global configuration options.
 
 ```javascript
 {
@@ -15,10 +15,15 @@ The first set, passed to the `config` method, provides global configuration opti
 }
 ```
 
+Changes to these options require a restart of the API using the `start()` method.
+
+## `typset(options, callback)`
+
+The `typeset` method expects a configuration object and a callback the following configuration options.
+
 
 ```javascript
-data: 
-ex: 6,                          // ex-size in pixels
+  ex: 6,                          // ex-size in pixels
   width: 100,                     // width of container (in ex) for linebreaking and tags
   useFontCache: true,             // use <defs> and <use> in svg output?
   useGlobalCache: false,          // use common <defs> for all equations?
@@ -29,13 +34,10 @@ ex: 6,                          // ex-size in pixels
   format: "TeX",                  // the input format (TeX, inline-TeX, AsciiMath, or MathML)
   xmlns: "mml",                   // the namespace to use for MathML
 
-  html: false,                    // return HTML output?
-  css: false,                     // return CSS for HTML output?
-  mml: false,                     // return mml output?
-  svg: false,                     // return svg output?
-  img: false,                     // return img tag for remote image?
-  png: false,                     // return png image (as data: URL)?
-  dpi: 144,                       // dpi for png image
+  html: false,                    // generate HTML output?
+  css: false,                     // generate CSS for HTML output?
+  mml: false,                     // generate mml output?
+  svg: false,                     // generate svg output?
 
   speakText: false,               // add spoken annotations to svg output?
   speakRuleset: "mathspeak",      // set speech ruleset (default (chromevox rules), mathspeak)
@@ -44,6 +46,18 @@ ex: 6,                          // ex-size in pixels
   timeout: 10 * 1000,             // 10 second timeout before restarting MathJax
 };
 ```
-### options requiring restart
 
-`MathJax`, `extensions`, and `fontURL` are "sticky" and changes require a restart of the API (using the `start()` method).
+
+### Result object
+
+MathJax-node returns an object in the callback with (at most) the following structure:
+
+```javascript 
+{
+  mml:  // a string of MathML markup if requested
+  svg:  // a string of SVG markup if requested
+  html: // a string of HTML markup if requested
+  css:  // a string of CSS if HTML was requested
+  speakText: // a string of speech text if requested
+  
+}
